@@ -1,0 +1,41 @@
+{
+  "name": "menjadi-tangguh",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc -b --noEmit",
+    "desktop:start": "npm run build && electron .",
+    "desktop:dist": "npm run build && electron-builder --config electron-builder.config.cjs --mac --arm64",
+    "desktop:test": "node scripts/desktop-e2e.mjs",
+    "desktop:test:migration": "node scripts/desktop-e2e-migration.mjs",
+    "desktop:preflight": "node scripts/release-preflight.mjs",
+    "desktop:release": "node scripts/release.mjs",
+    "desktop:verify-release": "node scripts/release-verify.mjs"
+  },
+  "devDependencies": {
+    "@hookform/resolvers": "^7.0.13",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0",
+    "lucide-react": "^1.90.0",
+    "playwright-core": "^1.66.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-hook-form": "^7.93.0",
+    "react-router-dom": "^7.18.7",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2",
+    "zod": "^4.6.7"
+  },
+  "description": "Menjadi Tangguh — komunitas pemberdayaan perempuan (aplikasi desktop macOS)",
+  "author": "Kal",
+  "main": "electron/main.cjs"
+}

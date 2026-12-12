@@ -1,0 +1,33 @@
+# Render Blueprint: Menjadi Tangguh (static site, frontend only, no backend)
+services:
+  - type: web
+    name: menjadi-tangguh
+    runtime: static
+    branch: main
+    autoDeployTrigger: commit
+    buildCommand: npm ci && npm run build
+    staticPublishPath: dist
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      # Electron is only needed for the desktop build; skip its ~100 MB binary download on Render.
+      - key: ELECTRON_SKIP_BINARY_DOWNLOAD
+        value: "1"
+    routes:
+      # SPA fallback so a browser refresh on nested routes (e.g. /komunitas/123, /app/profil) does not 404.
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    headers:
+      - path: /assets/*
+        name: Cache-Control
+        value: public, max-age=31536000, immutable
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: X-Frame-Options
+        value: DENY
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
