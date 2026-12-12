@@ -7,6 +7,7 @@ import { forumService } from '../../services/forumService'
 import { ArticleCard } from '../../components/articles/ArticleCard'
 import { ThreadCard } from '../../components/community/ThreadCard'
 import { Avatar } from '../../components/common/Avatar'
+import { FeedbackCard } from '../../components/common/FeedbackCard'
 import { timeAgo } from '../../utils/format'
 
 const QUOTES = [
@@ -87,6 +88,8 @@ export default function DashboardPage() {
           </ul>
         </section>
       </div>
+
+      <FeedbackCard />
     </div>
   )
 }

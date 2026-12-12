@@ -13,6 +13,9 @@ services:
       # Electron is only needed for the desktop build; skip its ~100 MB binary download on Render.
       - key: ELECTRON_SKIP_BINARY_DOWNLOAD
         value: "1"
+      # Public Google Form URL (".../viewform"), set in the Render dashboard. Never use the form's edit URL.
+      - key: VITE_FEEDBACK_FORM_URL
+        sync: false
     routes:
       # SPA fallback so a browser refresh on nested routes (e.g. /komunitas/123, /app/profil) does not 404.
       - type: rewrite

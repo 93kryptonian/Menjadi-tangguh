@@ -4,6 +4,7 @@ import { Menu, X } from 'lucide-react'
 import { Logo } from '../common/Logo'
 import { Avatar } from '../common/Avatar'
 import { useAuth } from '../../contexts/AuthContext'
+import { FEEDBACK_FORM_URL } from '../../config'
 
 const NAV = [
   { to: '/', label: 'Beranda', end: true },
@@ -71,7 +72,14 @@ function Footer() {
           <Link className={l} to="/komunitas">Hot Threads</Link></div>
         <div><h4 className={h}>Kontak &amp; Legal</h4>
           <p className="break-words py-1 text-sm text-muted">halo@menjaditangguh.example <span className="text-xs">(placeholder)</span></p>
-          <Link className={l} to="/privasi">Kebijakan Privasi</Link><Link className={l} to="/disclaimer">Disclaimer</Link></div>
+          <Link className={l} to="/privasi">Kebijakan Privasi</Link><Link className={l} to="/disclaimer">Disclaimer</Link>
+          {FEEDBACK_FORM_URL && (
+            <div className="mt-3 border-t border-pink/60 pt-3">
+              <a className="inline-block py-1 text-sm font-semibold text-coral-700 hover:underline" href={FEEDBACK_FORM_URL} target="_blank" rel="noopener noreferrer">Berikan Masukan<span className="sr-only"> (membuka tab baru)</span> ↗</a>
+              <p className="text-xs text-muted">Bantu kami menjadi lebih baik lewat survei singkat, tanpa nama dan tanpa email.</p>
+            </div>
+          )}
+        </div>
       </div>
       <div className="border-t border-pink/60 py-5 text-center text-xs text-muted">
         <div className="container-page">© {new Date().getFullYear()} Menjadi Tangguh. Prototipe demonstrasi — konten bersifat edukatif dan bukan pengganti nasihat profesional.</div>
