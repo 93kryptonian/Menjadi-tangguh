@@ -48,7 +48,7 @@ export default function LandingPage() {
       <section className="relative overflow-hidden bg-gradient-to-b from-blush to-white">
         <div className="container-page grid items-center gap-10 py-14 md:grid-cols-2 md:py-20">
           <div>
-            <span className="chip bg-pink text-coral-700"><Sparkles className="h-3.5 w-3.5" />Komunitas perempuan</span>
+            <span className="chip bg-pink text-coral-700"><Sparkles className="h-3.5 w-3.5" />Komunitas Perempuan Tangguh</span>
             <h1 className="mt-4 text-4xl font-extrabold leading-tight sm:text-5xl">Setiap Perempuan Punya Cerita. <span className="text-coral">Setiap Cerita Punya Kekuatan.</span></h1>
             <p className="mt-5 max-w-lg text-lg text-muted">Temukan ruang aman untuk berbagi cerita, mendapatkan informasi terpercaya, dan tumbuh bersama komunitas perempuan yang saling menguatkan.</p>
             <p className="mt-3 text-sm font-semibold text-coral-700">Ruang Aman untuk Bertumbuh, Berbagi, dan Saling Menguatkan.</p>
